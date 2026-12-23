@@ -1,0 +1,60 @@
+---
+// Layout base: envuelve todas las páginas con cabecera HTML, fuentes, menú y pie de página.
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://fundacionalfamedia.cl');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta name="robots" content={site.allowIndexing ? 'index, follow' : 'noindex, nofollow'} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Google Fonts (gratis). Si no cargan, global.css usa fuentes del sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    {site.showPrelaunchBanner && site.prelaunchBanner && (
+      <div class="prelaunch-bar" role="status">
+        <div class="container">{site.prelaunchBanner}</div>
+      </div>
+    )}
+
+    <Header />
+
+    <main id="contenido-principal">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

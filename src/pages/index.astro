@@ -1,44 +1,189 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { programLines } from '../data/programs';
+import pressPhoto from '../assets/blog/taller-periodismo-el-rancaguino.jpg';
+
 const entries = await getCollection('blog');
 entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
-const posts = await Promise.all(entries.map(async post => ({
-  ...post, ...await render(post)
-})));
+const latestPosts = entries.slice(0, 3);
+const featuredPrograms = programLines.slice(0, 6);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Field notes</title>
-  </head>
-  <body>
-    <main>
-      <h1>Field notes</h1>
-      {posts.map(({ id, data, Content }) => (
-        <article id={id}>
-          <h2><a href={'#' + id}>{data.title}</a></h2>
-          <small>
-            <time datetime={data.date.toISOString().slice(0, 10)}>
-              {data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
-            </time>
-            {data.author && ' · ' + data.author}
-          </small>
-          {data.description && <p><em>{data.description}</em></p>}
-          {data.cover && <Image src={data.cover} alt="" width={960} />}
-          <Content />
-        </article>
-      ))}
-    </main>
-  </body>
-</html>
-<style>
-  body { color: #203330; background: #fffefa; font: 1.15rem/1.6 Georgia, serif; margin: 0 auto; max-width: 42rem; padding: 3rem 1.5rem; }
-  h1, small { font: 600 .8rem/1.5 system-ui; letter-spacing: .1em; text-transform: uppercase; }
-  h2 { font: 500 clamp(2.25rem, 7vw, 4rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin: 1rem 0; }
-  article { margin: 2rem 0 5rem; padding-top: 1.25rem; border-top: 1px solid #c9cfca; }
-  a { color: inherit; text-decoration: none; }
-  img { width: 100%; height: auto; border-radius: .5rem; }
-</style>
+<BaseLayout>
+  <!-- Portada principal (textos editables desde Pages CMS en src/data/site.json) -->
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{site.hero.eyebrow}</span>
+        <h1>{site.hero.title}</h1>
+        <p class="hero-subtitle">{site.hero.subtitle}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={site.hero.primaryCtaHref}>{site.hero.primaryCtaLabel}</a>
+          <a class="btn btn-secondary" href={site.hero.secondaryCtaHref}>{site.hero.secondaryCtaLabel}</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Pilares de Fundación Alfamedia">
+        <h2>¿Qué es la alfabetización mediática?</h2>
+        <ul class="hero-checklist">
+          <li>
+            <span class="hero-check" aria-hidden="true">✓</span>
+            <span><strong>Evaluar y verificar</strong> la información antes de creerla o compartirla.</span>
+          </li>
+          <li>
+            <span class="hero-check" aria-hidden="true">✓</span>
+            <span><strong>Comprender cómo operan</strong> los medios, algoritmos y sistemas de inteligencia artificial.</span>
+          </li>
+          <li>
+            <span class="hero-check" aria-hidden="true">✓</span>
+            <span><strong>Navegar con seguridad</strong> protegiendo datos personales, privacidad y derechos digitales.</span>
+          </li>
+          <li>
+            <span class="hero-check" aria-hidden="true">✓</span>
+            <span><strong>Producir y participar</strong> de forma ética, creativa e inclusiva en el espacio público.</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Aparición en prensa / experiencia en terreno -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(1.75rem, 4vw, 3rem);">
+        <div>
+          <Image
+            src={pressPhoto}
+            alt="Estudiantes del Taller de Periodismo del Colegio Manzanal en el estudio de El Rancagüino TV junto a Pablo Carriel Núñez"
+            width={880}
+            style="border-radius: var(--radius-md); box-shadow: var(--shadow-md); width: 100%; height: auto;"
+          />
+          <p class="card-meta" style="margin-top: 0.65rem; margin-bottom: 0;">
+            Cierre anual del Taller de Periodismo Escolar del Colegio Manzanal en El Rancagüino TV · Dic. 2026.
+          </p>
+        </div>
+        <div>
+          <span class="eyebrow">En la prensa · Experiencia en terreno</span>
+          <h2>De la sala de clases al estudio de El Rancagüino</h2>
+          <p>
+            El Taller de Periodismo Escolar y Alfabetización Mediática del <strong>Colegio Manzanal</strong> de Rancagua —guiado por el periodista Pablo Carriel Núñez— cerró su ciclo anual visitando el área de prensa y el estudio de <strong>El Rancagüino TV</strong>.
+          </p>
+          <p style="color: var(--color-text-muted);">
+            Una experiencia de "aprender haciendo" donde estudiantes conocieron cómo se verifican y producen las noticias, y debatieron sobre redes sociales, desinformación e inteligencia artificial.
+          </p>
+          <div class="btn-row">
+            <a
+              class="btn btn-primary"
+              href="https://www.elrancaguino.cl/2026/12/16/ninos-del-taller-de-periodismo-del-colegio-manzanal-cerraron-su-ciclo-anual-en-el-diario-el-rancaguino/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver nota en El Rancagüino ↗
+            </a>
+            <a class="btn btn-secondary" href="/blog/taller-periodismo-colegio-manzanal-el-rancaguino">
+              Leer resumen
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Líneas de trabajo -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2>Líneas de acción para comunidades mejor informadas</h2>
+        <p class="section-lead">
+          Impulsamos formación, investigación, recursos pedagógicos y cultura digital desde Rancagua, con proyección nacional e internacional.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {featuredPrograms.map((item) => (
+          <article class="card card-accent">
+            <span class="card-number">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <a class="card-link" href="/programas">Ver detalle →</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="/programas">Explorar todas las líneas de trabajo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Últimas publicaciones -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Publicaciones y recursos</span>
+        <h2>Notas, guías y aprendizajes</h2>
+        <p class="section-lead">
+          Herramientas prácticas, análisis y novedades sobre alfabetización mediática, verificación y cultura digital.
+        </p>
+      </div>
+
+      {latestPosts.length > 0 ? (
+        <div class="grid grid-3">
+          {latestPosts.map((post) => (
+            <article class="card">
+              {post.data.cover && (
+                <Image
+                  src={post.data.cover}
+                  alt={post.data.title}
+                  width={640}
+                  style="border-radius: 0.55rem; margin-bottom: 1rem; aspect-ratio: 16 / 10; object-fit: cover;"
+                />
+              )}
+              <div class="card-meta">
+                {post.data.category && <span class="card-tag">{post.data.category}</span>}
+                <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                  {post.data.date.toLocaleDateString('es-CL', { dateStyle: 'medium', timeZone: 'UTC' })}
+                </time>
+              </div>
+              <h3><a href={`/blog/${post.id}`} style="text-decoration: none; color: var(--color-primary);">{post.data.title}</a></h3>
+              {post.data.description && <p>{post.data.description}</p>}
+              <a class="card-link" href={`/blog/${post.id}`}>Leer artículo →</a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="callout callout-green">
+          Próximamente publicaremos nuestras primeras guías, análisis y recursos educativos.
+        </div>
+      )}
+
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="/blog">Ver todas las publicaciones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Llamado a la acción institucional -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center;">
+        <div>
+          <span class="eyebrow" style="background: rgba(250,250,247,0.12); color: #fafaf7; border-color: rgba(250,250,247,0.3);">
+            Alianzas y participación
+          </span>
+          <h2>¿Trabajas en educación, cultura, medios o impacto social?</h2>
+          <p class="section-lead">
+            Estamos construyendo una red de colaboración con establecimientos educacionales, universidades, municipios, organizaciones sociales, empresas y personas interesadas en el pensamiento crítico.
+          </p>
+        </div>
+        <div class="btn-row" style="justify-content: flex-start; margin-top: 0;">
+          <a class="btn btn-inverse" href="/apoya">Alianzas y aportes</a>
+          <a class="btn btn-outline-inverse" href="/contacto">Escríbenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

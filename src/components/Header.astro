@@ -1,0 +1,54 @@
+---
+import site from '../data/site.json';
+import Logo from './Logo.astro';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`Inicio - ${site.name}`}>
+      <Logo shortName={site.shortName} />
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      id="nav-toggle-btn"
+    >
+      Menú
+    </button>
+
+    <nav class="site-nav" id="main-nav" aria-label="Navegación principal">
+      <ul>
+        {site.nav.map((item) => {
+          const itemPath = item.href.replace(/\/$/, '') || '/';
+          const isCurrent =
+            itemPath === '/'
+              ? currentPath === '/'
+              : currentPath === itemPath || currentPath.startsWith(itemPath + '/');
+          return (
+            <li>
+              <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('nav-toggle-btn');
+  const nav = document.getElementById('main-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.textContent = isOpen ? 'Cerrar' : 'Menú';
+    });
+  }
+</script>

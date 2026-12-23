@@ -1,0 +1,53 @@
+{
+  "name": "Fundación Alfamedia",
+  "shortName": "ALFAMEDIA",
+  "tagline": "Desde Rancagua para todo Chile",
+  "description": "Fundación sin fines de lucro dedicada a la alfabetización mediática, informacional, digital, audiovisual y al pensamiento crítico desde Rancagua para todo Chile.",
+  "email": "contacto@fundacionalfamedia.cl",
+  "instagram": "",
+  "location": "Rancagua, Región del Libertador General Bernardo O'Higgins, Chile",
+  "legalStatus": "Fundación en proceso de inscripción (Ley N° 20.500)",
+  "allowIndexing": true,
+  "showPrelaunchBanner": true,
+  "prelaunchBanner": "Sitio en preparación: diseño y textos referenciales mientras completamos nuestra inscripción formal.",
+  "formEndpoint": "",
+  "hero": {
+    "eyebrow": "Alfabetización mediática · Rancagua, Chile",
+    "title": "Leer el mundo digital con pensamiento crítico, libertad y seguridad.",
+    "subtitle": "Promovemos la alfabetización mediática, informacional, digital y audiovisual para fortalecer comunidades capaces de verificar información, cuidarse en línea y ejercer su derecho a la comunicación.",
+    "primaryCtaLabel": "Conoce nuestras líneas de trabajo",
+    "primaryCtaHref": "/programas",
+    "secondaryCtaLabel": "Conversar con el equipo",
+    "secondaryCtaHref": "/contacto"
+  },
+  "nav": [
+    { "label": "Inicio", "href": "/" },
+    { "label": "Nosotros", "href": "/nosotros" },
+    { "label": "Programas", "href": "/programas" },
+    { "label": "Publicaciones", "href": "/blog" },
+    { "label": "Alianzas y aportes", "href": "/apoya" },
+    { "label": "Transparencia", "href": "/transparencia" },
+    { "label": "Contacto", "href": "/contacto" }
+  ],
+  "footer": {
+    "description": "Promovemos la alfabetización mediática, informacional, digital y audiovisual, la ciudadanía digital y la verificación de información con enfoque educativo, inclusivo y de derechos humanos.",
+    "copyrightText": "Fundación Alfamedia · Todos los contenidos son de carácter referencial mientras finalizamos nuestra inscripción formal."
+  },
+  "board": [
+    {
+      "name": "Pablo Ignacio Carriel Núñez",
+      "role": "Presidente",
+      "profession": "Periodista"
+    },
+    {
+      "name": "Cristóbal Enrique Pinto Riquelme",
+      "role": "Secretario",
+      "profession": "Periodista"
+    },
+    {
+      "name": "Valentina Javiera Carriel Núñez",
+      "role": "Tesorera",
+      "profession": "Comunicadora audiovisual"
+    }
+  ]
+}

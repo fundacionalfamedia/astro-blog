@@ -1,0 +1,37 @@
+---
+// Componente de logo temporal en SVG (fácil de reemplazar cuando el equipo apruebe el definitivo).
+interface Props {
+  shortName: string;
+  inverse?: boolean;
+}
+
+const { shortName, inverse = false } = Astro.props;
+const markBg = inverse ? '#FFFFFF' : '#0E6B39';
+const leftPage = inverse ? '#BDEBCB' : '#BDEBCB';
+const rightPage = inverse ? '#0E6B39' : '#FFFFFF';
+const accent = '#2F9D57';
+const dotColor = inverse ? '#FFFFFF' : '#0E6B39';
+const kickerColor = inverse ? '#BDEBCB' : '#4F5953';
+const nameColor = inverse ? '#FFFFFF' : '#0E6B39';
+---
+<span class="brand-wrap">
+  <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect width="32" height="32" rx="7" fill={markBg} />
+    <path d="M8 10.5C8 9.67 8.67 9 9.5 9H15v14H9.5A1.5 1.5 0 0 1 8 21.5v-11Z" fill={leftPage} />
+    <path d="M24 10.5c0-.83-.67-1.5-1.5-1.5H17v14h5.5a1.5 1.5 0 0 0 1.5-1.5v-11Z" fill={rightPage} />
+    <path d="M19.5 13.5a2.5 2.5 0 0 1 2 4" stroke={accent} stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="19.5" cy="18" r="1.1" fill={dotColor} />
+  </svg>
+  <span class="brand-text">
+    <span class="brand-kicker" style={`color:${kickerColor}`}>Fundación</span>
+    <span class="brand-name" style={`color:${nameColor}`}>{shortName}</span>
+  </span>
+</span>
+
+<style>
+  .brand-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+</style>

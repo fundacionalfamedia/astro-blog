@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout
+  title="Transparencia"
+  description="Principios de gobernanza, prohibición de distribución de utilidades, políticas institucionales y espacio de rendición de cuentas de Fundación Alfamedia."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Transparencia y gobernanza</span>
+      <h1>Compromiso público con la probidad y el buen uso de los recursos</h1>
+      <p>
+        La confianza es indispensable en una fundación educativa y de financiamiento público o privado. Este espacio concentrará nuestros documentos institucionales, memorias y rendiciones a medida que avancemos en nuestra operación.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <article class="card card-accent">
+          <h2>Principios estatutarios</h2>
+          <ul class="clean-list">
+            <li><strong>Sin fines de lucro:</strong> la totalidad de ingresos, aportes y excedentes se reinvierte exclusivamente en los fines fundacionales.</li>
+            <li><strong>Prohibición de distribución:</strong> ningún recurso puede distribuirse entre fundadores, directores, trabajadores o personas relacionadas.</li>
+            <li><strong>Directorio <em>ad honorem</em>:</strong> los cargos de Presidente, Secretario y Tesorera son ejercidos gratuitamente.</li>
+            <li><strong>Reglas de conflicto de interés:</strong> obligación de revelar cualquier interés personal y abstenerse de deliberar, votar y aprobar pagos en operaciones relacionadas.</li>
+          </ul>
+        </article>
+
+        <article class="card card-accent">
+          <h2>Políticas institucionales previstas</h2>
+          <p>Nuestros estatutos contemplan la aprobación y actualización periódica de políticas internas en materias clave:</p>
+          <ul class="clean-list">
+            <li>Conflictos de interés, compras, contrataciones y uso de activos</li>
+            <li>Rendición de recursos públicos y privados</li>
+            <li>Protección de datos personales y ciberseguridad</li>
+            <li>Libertad de expresión, pluralismo y estándares editoriales</li>
+            <li>Propiedad intelectual y reconocimiento de autoría</li>
+            <li>Trabajo con niños, niñas y adolescentes, y prevención del acoso y discriminación</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Documentación pública</span>
+        <h2>Repositorio institucional (en preparación)</h2>
+        <p class="section-lead">
+          {site.legalStatus}. Publicaremos versiones oficiales para consulta ciudadana una vez concluida la tramitación e iniciado el primer ejercicio anual.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Estatutos y vigencia</h3>
+          <p style="color: var(--color-text-muted);">Versión pública y certificado de vigencia (próximamente, una vez finalizada la inscripción).</p>
+        </div>
+        <div class="card">
+          <h3>Memoria anual</h3>
+          <p style="color: var(--color-text-muted);">Informe anual de actividades, proyectos y alianzas conforme al Código Civil (próximamente).</p>
+        </div>
+        <div class="card">
+          <h3>Estados financieros y rendiciones</h3>
+          <p style="color: var(--color-text-muted);">Balances, inventarios y reportes de fondos públicos o privados cuando corresponda (próximamente).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

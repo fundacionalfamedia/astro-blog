@@ -1,34 +1,47 @@
-# Astro 7.5.1 blog with Pages CMS
+# Sitio web de Fundación Alfamedia
 
-Four Markdown stories and local cover images, ready to edit in [Pages CMS](https://app.pagescms.org/). The content and configuration live in your GitHub repository.
+Sitio estático construido con **Astro 7.5.1**, editado visualmente con **Pages CMS** y publicado en **Cloudflare** (todo en planes gratuitos).
 
-## Start a project
+## ¿Cómo se edita el contenido? (sin escribir código)
 
-1. [Use this template](https://github.com/pagescms/astro-blog-template/generate) to create a GitHub repository.
-2. Open [Pages CMS](https://app.pagescms.org/), sign in with GitHub and grant the GitHub App access to the new repository.
-3. Choose the repository and open **Blog**. Edit **Swimming before sunrise** and save. Check the commit in `src/content/blog/`.
+Abre [Pages CMS](https://app.pagescms.org/), inicia sesión con GitHub y selecciona este repositorio. Ahí verás dos secciones:
 
-## Run locally
+1. **Publicaciones y Recursos** (`src/content/blog/`): para crear, editar o borrar artículos y guías, y subir imágenes a `src/assets/blog/`.
+2. **Textos y ajustes del sitio** (`src/data/site.json`): para editar portada (hero), menú superior (header), pie de página (footer), correo, Instagram, aviso de pre-lanzamiento y Directorio.
 
-Use Node.js 24.22.2 or a newer 24.x release and npm. Clone your repository and run these commands from its root.
+## Mapa rápido de carpetas
+
+- `src/data/site.json` — textos globales editables desde Pages CMS.
+- `src/data/programs.ts` — líneas de trabajo y públicos beneficiarios.
+- `src/styles/global.css` — colores, tipografías y estilos de todo el sitio (en `:root`).
+- `src/layouts/BaseLayout.astro` — plantilla común (SEO, fuentes, cabecera y pie).
+- `src/components/` — piezas reutilizables (`Header.astro`, `Footer.astro`, `Logo.astro`).
+- `src/pages/` — cada archivo `.astro` es una página web (`index.astro` = `/`, `nosotros.astro` = `/nosotros`, etc.).
+- `src/content/blog/` — artículos en formato Markdown (`.md`).
+- `public/favicon.svg` — ícono de la pestaña del navegador.
+- `.pages.yml` — configuración del editor visual Pages CMS.
+- `wrangler.jsonc` — configuración de publicación en Cloudflare.
+
+## Activar el lanzamiento oficial
+
+Cuando la fundación esté constituida y el equipo apruebe el diseño:
+1. En **Pages CMS → Textos y ajustes del sitio**, desactiva **Mostrar franja superior de sitio en preparación** (`showPrelaunchBanner: false`) cuando quieran quitar el aviso superior. La indexación en buscadores (`allowIndexing`) ya está activada.
+2. Si ya activaron Instagram, pega la URL en el campo **Instagram** y aparecerá automáticamente en el pie de página.
+3. Si quieren activar el formulario de contacto gratis, peguen una URL de Formspree/Web3Forms en **URL de formulario externo**.
+
+## Correr el sitio en tu computador (opcional)
+
+Requiere Node.js 24.x:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:4321](http://localhost:4321/). Pull the latest commit after saving in Pages CMS.
+Luego abre `http://localhost:4321/`.
 
-## Edit content
+Para compilar la versión final en `dist/`:
 
-- [`.pages.yml`](.pages.yml) defines the editor fields and upload locations.
-- [`src/content/blog/`](src/content/blog/) contains the posts and their YAML front matter.
-- [`src/assets/blog/`](src/assets/blog/) stores images. Select a cover in the editor.
-
-The collection in `src/content.config.ts` checks front matter at build time. Keep posts directly inside `src/content/blog` so the relative cover paths resolve. Astro optimizes each cover and the homepage displays the full stories, newest first. Set **Date** to change the order. Each title links to that story on the homepage.
-
-## Build and deploy
-
-Run `npm run build` and publish the contents of `dist/` at your domain root. Configure your host to build from your publishing branch after each push. Pages CMS commits the files to GitHub. Your host runs the build and deploys the result.
-
-[Astro setup guide](https://pagescms.org/docs/integrations/astro/) · [Pages CMS configuration](https://pagescms.org/docs/configuration/) · [MIT license](LICENSE)
+```sh
+npm run build
+```

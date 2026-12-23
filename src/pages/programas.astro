@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { programLines } from '../data/programs';
+---
+<BaseLayout
+  title="Programas y líneas de trabajo"
+  description="Talleres, verificación de información, derechos digitales, investigación, recursos pedagógicos e inclusión intercultural."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Programas</span>
+      <h1>Nuestras líneas de trabajo</h1>
+      <p>
+        Basadas en nuestros estatutos, estas áreas articulan la labor educativa, comunicacional, investigativa y comunitaria que desarrollaremos en modalidad presencial, remota e híbrida.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {programLines.map((line) => (
+          <article class="card card-accent">
+            <span class="card-number">Línea {line.number}</span>
+            <h2>{line.title}</h2>
+            <p>{line.summary}</p>
+            <ul class="clean-list">
+              {line.details.map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+            <p class="card-meta" style="margin-top: 1.15rem; margin-bottom: 0;">
+              <strong>Dirigido a:</strong> {line.audience}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="callout callout-green" style="margin-top: 2.25rem;">
+        <strong>¿Te interesa coordinar un taller, investigación o proyecto conjunto?</strong>{' '}
+        Escríbenos desde la sección de <a href="/contacto">Contacto</a> para conversar necesidades de tu comunidad, establecimiento u organización.
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout
+  title="Alianzas y aportes"
+  description="Cómo colaborar con Fundación Alfamedia mediante alianzas institucionales, fondos públicos y privados, voluntariado o futuros aportes."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Alianzas y aportes</span>
+      <h1>Construyamos impacto juntos</h1>
+      <p>
+        Buscamos articular esfuerzos con instituciones públicas, colegios, universidades, empresas y personas comprometidas con el pensamiento crítico, la educación digital y el derecho a la información.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout" style="margin-bottom: 2rem;">
+        <strong>Importante (etapa en formación):</strong> {site.legalStatus}. Por ahora <strong>no estamos recibiendo donaciones monetarias ni transferencias bancarias</strong> hasta contar con inscripción y cuenta institucional operativa. Sí podemos conversar desde ya futuras alianzas, cartas de interés y proyectos colaborativos.
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card card-accent">
+          <span class="card-number">01</span>
+          <h3>Financiamiento público y fondos</h3>
+          <p>
+            Proyectamos postular y ejecutar proyectos junto a municipalidades, gobiernos regionales, universidades y concursos públicos o privados nacionales e internacionales en educación, cultura, medios e inclusión digital.
+          </p>
+          <a class="card-link" href="/contacto">Conversar alianza institucional →</a>
+        </article>
+
+        <article class="card card-accent">
+          <span class="card-number">02</span>
+          <h3>Empresas y patrocinios</h3>
+          <p>
+            Diseñaremos convenios de cooperación, patrocinios de talleres y programas con impacto medible y rendición transparente. Todos los ingresos se reinvierten íntegramente en los fines fundacionales.
+          </p>
+          <a class="card-link" href="/contacto">Solicitar reunión →</a>
+        </article>
+
+        <article class="card card-accent">
+          <span class="card-number">03</span>
+          <h3>Voluntariado y colaboración</h3>
+          <p>
+            Docentes, periodistas, realizadores audiovisuales, investigadores y personas de cualquier disciplina podrán sumarse como colaboradores, asesores o voluntarios en proyectos puntuales.
+          </p>
+          <a class="card-link" href="/contacto">Manifestar interés →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-narrow">
+      <h2>Futuras donaciones y aportes ciudadanos</h2>
+      <p>
+        Una vez concluida la inscripción legal de la fundación y habilitada su cuenta institucional, esta sección incluirá los canales oficiales de aporte (transferencia y/o pasarelas de pago seguras) junto con nuestra política de rendición pública de recursos.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contacto">Quiero que me avisen cuando lancemos</a>
+        <a class="btn btn-secondary" href="/transparencia">Conoce nuestro compromiso de transparencia</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { beneficiaries } from '../data/programs';
+---
+<BaseLayout
+  title="Quiénes somos"
+  description="Conoce la misión, el propósito, los valores y el directorio inicial de Fundación Alfamedia."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Quiénes somos</span>
+      <h1>Educación, comunicación y ciudadanía crítica para el entorno digital</h1>
+      <p>
+        {site.name} es una fundación de derecho privado sin fines de lucro, con domicilio en Rancagua, Región del Libertador General Bernardo O'Higgins, creada para fortalecer la alfabetización mediática e informacional en Chile y el exterior.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card card-accent">
+          <h2>Nuestro propósito</h2>
+          <p>
+            Contribuir al desarrollo educativo, cultural, científico, tecnológico y social de la comunidad mediante formación, docencia, apoyo pedagógico, investigación y producción de contenidos confiables.
+          </p>
+          <p>
+            Buscamos fortalecer las capacidades de las personas y comunidades para desenvolverse de manera crítica, segura, ética, responsable, creativa e inclusiva en los entornos informativos, comunicacionales y tecnológicos.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h2>Enfoque de derechos e inclusión</h2>
+          <p>
+            Trabajamos desde una perspectiva educativa, cultural, preventiva y de derechos, promoviendo la libertad de expresión y de opinión y el derecho de toda persona a buscar, recibir y difundir informaciones e ideas conforme a la ley.
+          </p>
+          <p>
+            Incorporamos una mirada territorial, intercultural y de movilidad humana, con especial atención a las brechas de acceso, la desinformación, los riesgos digitales y los desafíos asociados a la inteligencia artificial.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <strong>Estado institucional:</strong> {site.legalStatus}. No realizamos recaudación formal de donaciones ni ejecutamos contratos sujetos a personalidad jurídica definitiva hasta completar íntegramente nuestro proceso de inscripción ante los organismos competentes.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Directorio inicial</span>
+        <h2>Equipo fundador</h2>
+        <p class="section-lead">
+          El Directorio está integrado por tres miembros que ejercen sus cargos de manera gratuita (<em>ad honorem</em>), con foco en probidad, transparencia y beneficio público.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {site.board.map((member) => (
+          <article class="card">
+            <span class="eyebrow" style="align-self: flex-start; margin-bottom: 0.75rem;">{member.role}</span>
+            <h3 style="margin-bottom: 0.35rem;">{member.name}</h3>
+            <p style="color: var(--color-text-muted); margin-bottom: 0;">{member.profession}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">A quiénes nos dirigimos</span>
+        <h2>Comunidades y públicos prioritarios</h2>
+        <p class="section-lead">
+          Nuestras actividades están abiertas al público general y a grupos específicos bajo criterios objetivos, transparentes y sin discriminación arbitraria.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        {beneficiaries.map((group) => (
+          <li class="tag">{group}</li>
+        ))}
+      </ul>
+
+      <div class="btn-row" style="margin-top: 2.25rem;">
+        <a class="btn btn-primary" href="/programas">Conocer líneas de trabajo</a>
+        <a class="btn btn-secondary" href="/transparencia">Ver gobernanza y transparencia</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

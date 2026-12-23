@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const hasExternalForm = Boolean(site.formEndpoint && site.formEndpoint.trim().length > 0);
+---
+<BaseLayout
+  title="Contacto"
+  description="Escríbenos para consultas sobre talleres, alianzas, investigación, prensa o futuras convocatorias de Fundación Alfamedia."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contacto</span>
+      <h1>Conversemos</h1>
+      <p>
+        Si representas a una comunidad educativa, organización social, universidad, municipio o empresa —o simplemente quieres saber cuándo abriremos actividades—, escríbenos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: start;">
+        <div class="card card-accent">
+          <h2>Canales directos</h2>
+          <p>
+            <strong>Correo institucional:</strong><br />
+            <a href={`mailto:${site.email}`} id="contact-email">{site.email}</a>
+          </p>
+          <div class="btn-row" style="margin-top: 0.75rem; margin-bottom: 1.5rem;">
+            <a class="btn btn-primary" href={`mailto:${site.email}?subject=Consulta%20-%20Fundaci%C3%B3n%20Alfamedia`}>
+              Abrir mi correo
+            </a>
+            <button class="btn btn-secondary" type="button" id="copy-email-btn" data-email={site.email}>
+              Copiar correo
+            </button>
+          </div>
+          <p style="margin-bottom: 0.65rem;">
+            <strong>Territorio:</strong><br />
+            {site.location}
+          </p>
+          <p style="margin-bottom: 0; color: var(--color-text-muted); font-size: 0.94rem;">
+            <strong>Estado:</strong> {site.legalStatus}.
+          </p>
+          {site.instagram && (
+            <p style="margin-top: 0.9rem; margin-bottom: 0;">
+              <strong>Redes:</strong>{' '}
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          )}
+        </div>
+
+        <div class="card">
+          <h2>Formulario de interés</h2>
+          {hasExternalForm ? (
+            <form action={site.formEndpoint} method="POST" class="form-grid">
+              <div class="field">
+                <label for="nombre">Nombre o institución</label>
+                <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre o el de tu organización" />
+              </div>
+              <div class="field">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" required placeholder="nombre@ejemplo.cl" />
+              </div>
+              <div class="field">
+                <label for="motivo">Motivo de contacto</label>
+                <select id="motivo" name="motivo">
+                  <option>Talleres o formación</option>
+                  <option>Alianza o financiamiento</option>
+                  <option>Voluntariado o colaboración</option>
+                  <option>Prensa / consulta general</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos brevemente en qué podemos colaborar."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+            </form>
+          ) : (
+            <div>
+              <p>
+                Mientras completamos nuestra puesta en marcha, el canal activo de contacto es nuestro correo electrónico directo: <strong>{site.email}</strong>.
+              </p>
+              <div class="callout callout-green">
+                <strong>¿Prefieres enviarnos un correo con plantilla?</strong> Usa el botón <em>"Abrir mi correo"</em> al lado izquierdo para escribirnos sobre talleres, alianzas, voluntariado o prensa.
+              </div>
+              <p style="margin-top: 1rem; margin-bottom: 0; font-size: 0.92rem; color: var(--color-text-muted);">
+                Por protección de datos, este sitio no usa rastreadores ni cookies publicitarias.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = copyBtn.textContent;
+          copyBtn.textContent = '¡Correo copiado!';
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 2000);
+        } catch {
+          window.prompt('Copia este correo:', email);
+        }
+      });
+    }
+  </script>
+</BaseLayout>
