@@ -5,21 +5,21 @@
    ========================================================================== */
 
 :root {
-  /* Colores de marca (paleta elegida por el equipo) */
-  --color-primary: #0e6b39;        /* Verde principal: títulos, logo, botones principales */
-  --color-primary-hover: #2f9d57;  /* Verde medio: hover e interactivos */
-  --color-primary-soft: #e3f6e9;   /* Tinte suave derivado de #BDEBCB para fondos */
-  --color-primary-border: #bdebcb; /* Verde menta suave: bordes y acentos */
-  --color-accent: #2f9d57;         /* Acento verde brillante */
-  --color-accent-soft: #edf9f1;    /* Fondo suave para avisos */
+  /* Colores de marca — Identidad Visual "El Prisma Digital" */
+  --color-primary: #0f4c43;        /* Verde Bosque Profundo: institucional, confianza, ética */
+  --color-primary-hover: #059669;  /* Verde Esmeralda: educación, vitalidad, verificación */
+  --color-primary-soft: #e6f4f1;   /* Menta Suave: fondos y contraste */
+  --color-primary-border: #b8ddd5; /* Borde menta derivado */
+  --color-accent: #00b4d8;         /* Cian Digital: medios, tecnología, transparencia */
+  --color-accent-soft: #e6f4f1;    /* Fondo suave para avisos */
 
   /* Neutrales y superficies */
-  --color-bg: #ffffff;             /* Fondo blanco limpio */
+  --color-bg: #ffffff;             /* Blanco Puro: claridad */
   --color-surface: #ffffff;        /* Tarjetas y contenedores */
-  --color-surface-alt: #f3faf5;    /* Secciones alternadas */
-  --color-border: #cfe6d6;         /* Líneas divisorias sutiles */
-  --color-text: #2c2c2c;           /* Tinta principal */
-  --color-text-muted: #4f5953;     /* Texto secundario */
+  --color-surface-alt: #f1f8f6;    /* Secciones alternadas */
+  --color-border: #cfe4df;         /* Líneas divisorias sutiles */
+  --color-text: #0f172a;           /* Pizarra Oscuro: tipografía principal */
+  --color-text-muted: #475569;     /* Texto secundario */
   --color-text-inverse: #ffffff;   /* Texto sobre fondo oscuro */
 
   /* Tipografías (Google Fonts con fallback del sistema) */
@@ -413,9 +413,9 @@ p {
 
 /* Franja de pre-lanzamiento */
 .prelaunch-bar {
-  background: #bdebcb;
-  color: #0b4a28;
-  border-bottom: 1px solid #9fd8b1;
+  background: #e6f4f1;
+  color: #0f4c43;
+  border-bottom: 1px solid #b8ddd5;
   font-size: 0.86rem;
   font-weight: 600;
   padding: 0.5rem 0;
@@ -514,8 +514,8 @@ p {
 .home-hero {
   padding: clamp(3.25rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.75rem);
   background:
-    radial-gradient(circle at 85% 20%, rgba(47, 157, 87, 0.14), transparent 45%),
-    linear-gradient(180deg, #e8f7ed 0%, var(--color-bg) 100%);
+    radial-gradient(circle at 85% 20%, rgba(0, 180, 216, 0.12), transparent 45%),
+    linear-gradient(180deg, #e6f4f1 0%, var(--color-bg) 100%);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -656,8 +656,8 @@ p {
 
 /* Footer */
 .site-footer {
-  background: #0a4d29;
-  color: rgba(255, 255, 255, 0.9);
+  background: #0f4c43;
+  color: rgba(255, 255, 255, 0.92);
   padding: 3.25rem 0 1.75rem;
   margin-top: auto;
 }
@@ -675,7 +675,7 @@ p {
   font-size: 0.86rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #bdebcb;
+  color: #e6f4f1;
   margin-bottom: 0.85rem;
 }
 

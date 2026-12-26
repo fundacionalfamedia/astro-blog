@@ -1,26 +1,46 @@
 ---
-// Componente de logo temporal en SVG (fácil de reemplazar cuando el equipo apruebe el definitivo).
+// Logo "El Prisma Digital" en vector SVG (nítido en cualquier tamaño y pantalla).
 interface Props {
   shortName: string;
   inverse?: boolean;
 }
 
 const { shortName, inverse = false } = Astro.props;
-const markBg = inverse ? '#FFFFFF' : '#0E6B39';
-const leftPage = inverse ? '#BDEBCB' : '#BDEBCB';
-const rightPage = inverse ? '#0E6B39' : '#FFFFFF';
-const accent = '#2F9D57';
-const dotColor = inverse ? '#FFFFFF' : '#0E6B39';
-const kickerColor = inverse ? '#BDEBCB' : '#4F5953';
-const nameColor = inverse ? '#FFFFFF' : '#0E6B39';
+const kickerColor = inverse ? '#E6F4F1' : '#0F172A';
+const nameColor = inverse ? '#FFFFFF' : '#0F172A';
+const strokeColor = inverse ? '#FFFFFF' : 'none';
+const strokeWidth = inverse ? '0.6' : '0';
 ---
 <span class="brand-wrap">
-  <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect width="32" height="32" rx="7" fill={markBg} />
-    <path d="M8 10.5C8 9.67 8.67 9 9.5 9H15v14H9.5A1.5 1.5 0 0 1 8 21.5v-11Z" fill={leftPage} />
-    <path d="M24 10.5c0-.83-.67-1.5-1.5-1.5H17v14h5.5a1.5 1.5 0 0 0 1.5-1.5v-11Z" fill={rightPage} />
-    <path d="M19.5 13.5a2.5 2.5 0 0 1 2 4" stroke={accent} stroke-width="1.8" stroke-linecap="round" />
-    <circle cx="19.5" cy="18" r="1.1" fill={dotColor} />
+  <svg width="38" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="prism-left" x1="20" y1="2" x2="6" y2="33" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#059669" />
+        <stop offset="100%" stop-color="#0F4C43" />
+      </linearGradient>
+      <linearGradient id="prism-right" x1="20" y1="2" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#059669" />
+        <stop offset="55%" stop-color="#0F4C43" />
+        <stop offset="100%" stop-color="#00B4D8" />
+      </linearGradient>
+      <radialGradient id="prism-core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="70%" stop-color="#E6F4F1" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#00B4D8" stop-opacity="0.35" />
+      </radialGradient>
+    </defs>
+    <!-- Pata izquierda de la "A" -->
+    <polygon points="20,2 14,13 10,27 2,33 10,33" fill="url(#prism-left)" stroke={strokeColor} stroke-width={strokeWidth} />
+    <!-- Pata derecha de la "A" -->
+    <polygon points="20,2 26,13 30,27 38,33 30,33" fill="url(#prism-right)" stroke={strokeColor} stroke-width={strokeWidth} />
+    <!-- Faceta izquierda inferior -->
+    <polygon points="10,27 20,22 14,33 2,33" fill="#0F4C43" opacity="0.9" />
+    <!-- Faceta derecha inferior (Cian Digital) -->
+    <polygon points="30,27 20,22 26,33 38,33" fill="#00B4D8" opacity="0.9" />
+    <!-- Lente / Prisma central -->
+    <polygon points="20,10 28,22 20,27 12,22" fill="url(#prism-core)" />
+    <ellipse cx="20" cy="21.5" rx="4.2" ry="6.2" fill="#FFFFFF" opacity="0.72" />
+    <path d="M12,22 Q20,14 28,22 Q20,30 12,22 Z" stroke={inverse ? '#FFFFFF' : '#0F4C43'} stroke-width="0.9" fill="none" opacity="0.55" />
   </svg>
   <span class="brand-text">
     <span class="brand-kicker" style={`color:${kickerColor}`}>Fundación</span>
